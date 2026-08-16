@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Display Cast</string>
+
+    <string name="mirror_notification_channel_name">Screen mirroring</string>
+    <string name="mirror_notification_title">Mirroring your screen</string>
+    <string name="mirror_notification_text">Casting to %1$s</string>
+    <string name="mirror_notification_stop">Stop</string>
+
+    <string name="devices_title">Displays</string>
+    <string name="devices_empty">No displays found yet. Plug in a wired adapter, or pair a wireless one below.</string>
+    <string name="devices_section_wired">Wired</string>
+    <string name="devices_section_wireless">Wireless (Miracast)</string>
+    <string name="devices_pair_wireless">Pair a wireless display</string>
+    <string name="devices_action_cast">Cast</string>
+    <string name="devices_action_stop">Stop casting</string>
+
+    <string name="permission_notifications_rationale">Display Cast needs permission to show a notification while your screen is being mirrored.</string>
+    <string name="permission_grant">Grant</string>
+</resources>
