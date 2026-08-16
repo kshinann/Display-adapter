@@ -4,17 +4,16 @@ import android.view.Display
 import com.displaycast.adapter.data.model.DisplayAdapterType
 
 /**
- * Maps a platform [Display.getType] to the wired-vs-wireless distinction this app cares about.
- *
- * [Display.TYPE_EXTERNAL] covers displays attached by a physical cable (HDMI, USB-C/DP-alt-mode,
- * a dock). [Display.TYPE_WIFI] covers a Miracast (Wi-Fi Display) screen the user has already
- * paired from system Cast settings -- third-party apps cannot initiate that pairing themselves,
- * only present content to it once it exists.
+ * There is no public API to ask a [Display] how it's physically connected (the
+ * `Display.getType()`/`TYPE_*` constants that would answer that are hidden system APIs, not part
+ * of the public SDK). The one connection medium apps *can* legitimately detect is Wi-Fi Display
+ * (Miracast): the platform surfaces it as an [android.media.MediaRouter] route whose
+ * [android.media.MediaRouter.RouteInfo.getPresentationDisplay] happens to be this same [Display].
+ * A plain wired HDMI/USB-C monitor never registers a route -- it only ever shows up via
+ * [android.hardware.display.DisplayManager] -- so "does some route claim this display id" is
+ * exactly the wired-vs-wireless signal this app needs.
  */
 object DisplayCategorizer {
-    fun classify(display: Display): DisplayAdapterType = when (display.type) {
-        Display.TYPE_EXTERNAL -> DisplayAdapterType.WIRED
-        Display.TYPE_WIFI -> DisplayAdapterType.WIRELESS
-        else -> DisplayAdapterType.UNKNOWN
-    }
+    fun classify(display: Display, wirelessDisplayIds: Set<Int>): DisplayAdapterType =
+        if (display.displayId in wirelessDisplayIds) DisplayAdapterType.WIRELESS else DisplayAdapterType.WIRED
 }

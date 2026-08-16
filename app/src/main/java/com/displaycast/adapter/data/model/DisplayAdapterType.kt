@@ -7,7 +7,4 @@ enum class DisplayAdapterType {
 
     /** Connected over Wi-Fi Direct (Miracast) after pairing in system Cast settings. */
     WIRELESS,
-
-    /** Present but not a case we distinguish (e.g. an overlay/virtual display). */
-    UNKNOWN,
 }
