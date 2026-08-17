@@ -1,19 +1,53 @@
 <resources>
     <string name="app_name">Display Cast</string>
 
-    <string name="mirror_notification_channel_name">Screen mirroring</string>
-    <string name="mirror_notification_title">Mirroring your screen</string>
-    <string name="mirror_notification_text">Casting to %1$s</string>
-    <string name="mirror_notification_stop">Stop</string>
+    <!-- Home -->
+    <string name="home_title">Display Cast</string>
+    <string name="home_subtitle">Send your screen to a TV, monitor or PC</string>
+    <string name="tile_mirror_browser">Cast to Browser</string>
+    <string name="tile_mirror_browser_desc">Stream your screen to any PC or TV browser over Wi-Fi</string>
+    <string name="tile_mirror_display">Mirror to Display</string>
+    <string name="tile_mirror_display_desc">Show your screen on a connected HDMI or Miracast display</string>
+    <string name="tile_cast_media">Cast Media</string>
+    <string name="tile_cast_media_desc">Play photos and videos on your TV</string>
+    <string name="tile_tv_remote">TV Remote</string>
+    <string name="tile_tv_remote_desc">Control your TV with your phone</string>
+    <string name="tile_cast_web">Cast Web</string>
+    <string name="tile_cast_web_desc">Stream web videos to your TV</string>
+    <string name="tile_coming_soon">Coming soon</string>
 
+    <!-- Browser casting -->
+    <string name="browser_title">Cast to Browser</string>
+    <string name="browser_start">Start casting</string>
+    <string name="browser_stop">Stop casting</string>
+    <string name="browser_instructions">Open this address in a browser on your PC, TV or tablet. Both devices must be on the same Wi-Fi network.</string>
+    <string name="browser_idle_hint">Start casting to get a web address you can open on any nearby screen.</string>
+    <string name="browser_viewers">%1$d watching</string>
+    <string name="browser_no_viewers">No one connected yet</string>
+    <string name="browser_no_network">Connect to Wi-Fi first — a PC or TV needs to reach this phone over the local network.</string>
+
+    <!-- Displays -->
     <string name="devices_title">Displays</string>
     <string name="devices_empty">No displays found yet. Plug in a wired adapter, or pair a wireless one below.</string>
     <string name="devices_section_wired">Wired</string>
     <string name="devices_section_wireless">Wireless (Miracast)</string>
     <string name="devices_pair_wireless">Pair a wireless display</string>
     <string name="devices_action_cast">Cast</string>
-    <string name="devices_action_stop">Stop casting</string>
+    <string name="devices_action_stop">Stop</string>
 
-    <string name="permission_notifications_rationale">Display Cast needs permission to show a notification while your screen is being mirrored.</string>
-    <string name="permission_grant">Grant</string>
+    <!-- Notification -->
+    <string name="mirror_notification_channel_name">Screen casting</string>
+    <string name="mirror_notification_title">Casting your screen</string>
+    <string name="mirror_notification_stop">Stop</string>
+    <string name="notification_text_display">Mirroring to %1$s</string>
+    <string name="notification_text_browser">Open %1$s in a browser</string>
+    <string name="notification_text_preparing">Starting…</string>
+
+    <!-- Errors -->
+    <string name="error_no_target_display">Could not start: the target display is no longer connected.</string>
+    <string name="error_no_consent">Screen capture permission was not granted.</string>
+    <string name="error_no_network">Not connected to a local network.</string>
+    <string name="error_no_port">Could not open a network port for casting.</string>
+
+    <string name="common_back">Back</string>
 </resources>

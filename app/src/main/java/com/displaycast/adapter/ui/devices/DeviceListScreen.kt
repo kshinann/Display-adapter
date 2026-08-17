@@ -7,8 +7,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -32,15 +36,28 @@ fun DeviceListScreen(
     onCast: (DisplayAdapterDevice) -> Unit,
     onStopCasting: () -> Unit,
     onPairWireless: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val devices by viewModel.devices.collectAsStateWithLifecycle()
     val sessionState by viewModel.sessionState.collectAsStateWithLifecycle()
-    val activeDisplayId = (sessionState as? MirrorSessionState.Mirroring)?.target?.displayId
+    val activeDisplayId = (sessionState as? MirrorSessionState.MirroringToDisplay)?.target?.displayId
 
     Scaffold(
         modifier = modifier,
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.devices_title)) }) },
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.devices_title)) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.common_back),
+                        )
+                    }
+                },
+            )
+        },
     ) { padding ->
         val wired = devices.filter { it.type == DisplayAdapterType.WIRED }
         val wireless = devices.filter { it.type == DisplayAdapterType.WIRELESS }
@@ -54,11 +71,21 @@ fun DeviceListScreen(
             contentPadding = PaddingValues(vertical = 12.dp),
         ) {
             if (devices.isEmpty()) {
-                item { Text(stringResource(R.string.devices_empty), style = MaterialTheme.typography.bodyMedium) }
+                item {
+                    Text(
+                        text = stringResource(R.string.devices_empty),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
 
             if (wired.isNotEmpty()) {
-                item { Text(stringResource(R.string.devices_section_wired), style = MaterialTheme.typography.titleMedium) }
+                item {
+                    Text(
+                        text = stringResource(R.string.devices_section_wired),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
                 items(wired, key = { it.displayId }) { device ->
                     DeviceCard(
                         device = device,
@@ -70,7 +97,12 @@ fun DeviceListScreen(
             }
 
             if (wireless.isNotEmpty()) {
-                item { Text(stringResource(R.string.devices_section_wireless), style = MaterialTheme.typography.titleMedium) }
+                item {
+                    Text(
+                        text = stringResource(R.string.devices_section_wireless),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
                 items(wireless, key = { it.displayId }) { device ->
                     DeviceCard(
                         device = device,

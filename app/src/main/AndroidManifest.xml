@@ -2,6 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!--
+        Browser casting runs a small HTTP server on the phone that PCs/TVs on the same network
+        connect to; INTERNET covers opening that listening socket, and ACCESS_NETWORK_STATE is
+        how the app finds the phone's own LAN address to show the user.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <!-- Required to run the screen-mirroring capture as a foreground service. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission

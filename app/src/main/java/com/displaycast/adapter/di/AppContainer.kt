@@ -12,8 +12,11 @@ class AppContainer(context: Context) {
     val displayAdapterRepository: DisplayAdapterRepository =
         DisplayAdapterRepositoryImpl(DisplayAdapterDataSource(context))
 
-    /** Live state of the current mirroring session, owned by [com.displaycast.adapter.mirror.ScreenMirrorService]. */
+    /** Live state of the current cast session, owned by [com.displaycast.adapter.mirror.ScreenMirrorService]. */
     val mirrorSessionState = MirrorSessionBus.state
+
+    /** How many browsers are currently watching the stream. */
+    val browserClientCount = MirrorSessionBus.frameBroadcaster.clientCount
 }
 
 fun Context.appContainer(): AppContainer =
