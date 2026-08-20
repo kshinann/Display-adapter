@@ -54,11 +54,16 @@ being claimed by a `MediaRouter` route, which is the supported signal.
 
 ## Building
 
+Build locally — there is deliberately no CI workflow in this repo, so nothing is built on
+GitHub's runners.
+
 ```bash
-./gradlew assembleDebug
+./gradlew assembleDebug        # macOS / Linux
+gradlew.bat assembleDebug      # Windows
 ```
 
-CI builds a debug APK on every push and uploads it as a workflow artifact.
+Requires JDK 17 and the Android SDK (both come with Android Studio). The APK lands at
+`app/build/outputs/apk/debug/app-debug.apk`.
 
 For a signed release build, copy `keystore.properties.example` to `keystore.properties` and fill it
 in, or set the equivalent `KEYSTORE_*` environment variables. Without either, `assembleRelease`
